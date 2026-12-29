@@ -1,0 +1,32 @@
+:root {
+  /* capas: la página es blanca; las superficies (tarjetas, formulario) son hielo; el hero es neblina azulada, más oscura que
+     el diente; el pie de página es tinta. El diente es siempre el blanco más claro de la pantalla */
+  --papel: #ffffff;
+  --gelo: #eef1f5;
+  --gelo-2: #e3e8ee;
+  --nevoa-1: #e7ecf1;
+  --nevoa-2: #d2dae4;
+  --linha: #dde2e9;
+  --tinta: #222c54; /* azul marino de Smiles by Fabelo */
+  --tinta-2: #565f87;
+  --tinta-3: #8c93b4;
+  --aco: #a7afd2; /* la segunda palabra del título del hero */
+  --cobalto: #3158e8; /* azul claro de apoyo: el anillo anodizado del pilar y los detalles; nunca fondo */
+  --noite: #222c54;
+
+  --f: 'Albert Sans Variable', 'Albert Sans', system-ui, sans-serif;
+
+  /* escala de sitio (docs/escala.md): 1 px de diseño hasta 1280, solo se reduce por debajo */
+  --su: min(1px, 100vw / 1280);
+  /* escala de escena (hero y palabras gigantes): sigue a la pantalla */
+  --u: min(100vw / 1440, 100svh / 900);
+
+  --raio: 28px;
+  --margem: max(24px, 6vw);
+
+  --ease-sai: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+}
+@media (max-width: 760px) {
+  :root { --su: min(1px, 100vw / 390); --u: min(100vw / 390, 100svh / 760); --raio: 22px; --margem: 20px; }
+}

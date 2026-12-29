@@ -1,0 +1,40 @@
+/* todo claro: el implante se vuelve vidrio y queda en medio de la pantalla; la palabra pasa por detrás y sale deformada */
+.claras { background: #ffffff; }
+.cena--meio .cena__visual { grid-column: 1 / 13; }
+.cena--meio .cena__textos { grid-column: 1 / 13; z-index: auto; }
+.claras__textos { padding: 84vh 0 14vh; display: grid; justify-items: center; }
+.claras__vaga { top: 22%; height: 40%; }
+
+.claras__palavra {
+  text-align: center; text-transform: uppercase; white-space: nowrap;
+  font-size: min(calc(252 * var(--u)), 13vw); font-weight: 400; letter-spacing: -0.045em; line-height: 1;
+}
+.claras__colchete {
+  margin-top: calc(28 * var(--u));
+  display: flex; justify-content: center; align-items: baseline; gap: 1.6em;
+  font-size: calc(46 * var(--u)); font-weight: 300; letter-spacing: -0.02em; line-height: 1.1; white-space: nowrap;
+}
+.claras__frase { text-align: center; }
+.vl { display: inline-block; }
+/* cuando el 3D dibuja el texto, el del HTML queda invisible (sigue en su lugar, para lector de pantalla y selección) */
+.claras.vidro-pronto [data-vidro] { color: transparent; }
+
+.claras__fim {
+  width: 100%; margin-top: 40vh; display: flex; justify-content: space-between; align-items: end; gap: 40px;
+  position: relative; z-index: 6;
+}
+.claras__texto { max-width: calc(460 * var(--su)); }
+.claras__acao { display: grid; justify-items: end; gap: 16px; }
+.claras__acao p { font-size: calc(17 * var(--su)); color: var(--tinta-2); }
+
+@media (max-width: 760px) {
+  .cena--meio .cena__textos { padding: 80svh var(--margem) 14svh; }
+  .claras__palavra { font-size: calc(100 * var(--u)); line-height: 0.95; }
+  .claras__palavra .vl { display: block; }
+  .claras__colchete { gap: 0.8em; font-size: calc(21 * var(--u)); }
+  .claras__frase .vl { display: block; }
+  .claras__vaga { --ancora: inteiro; top: 12%; height: 56%; }
+  .claras__fim { flex-direction: column; align-items: center; text-align: center; margin-top: 40svh; }
+  .claras__acao { justify-items: center; }
+  .claras__acao p { display: none; }
+}

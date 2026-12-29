@@ -1,0 +1,160 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scrollbar-width: none; overflow-x: clip; overscroll-behavior-x: none; -webkit-tap-highlight-color: transparent; }
+html::-webkit-scrollbar { display: none; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: clip; }
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--f);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+img { display: block; max-width: 100%; }
+h1, h2, h3, p, ul, ol, figure, blockquote { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.so-leitor {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+main { position: relative; }
+:focus-visible { outline: 2px solid var(--cobalto); outline-offset: 3px; }
+
+/* el implante: un canvas encima de las secciones, sin tomar el mouse (la nav y los botones quedan por encima) */
+.palco { position: fixed; left: 0; top: 0; width: 100%; height: 100lvh; z-index: 5; pointer-events: none; }
+
+/* títulos de sección (escala de sitio) */
+.titulo {
+  font-weight: 300;
+  font-size: calc(64 * var(--su));
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+.titulo em { font-style: normal; color: var(--cobalto); }
+.corpo { font-size: calc(20 * var(--su)); line-height: 1.5; color: var(--tinta-2); }
+.rotulo { font-size: 13px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tinta-3); }
+@media (max-width: 760px) {
+  .titulo { font-size: calc(40 * var(--su)); }
+  .corpo { font-size: calc(17 * var(--su)); }
+}
+
+/* líneas que suben por máscara, por tiempo (nunca atadas al scroll): .linha > span */
+.linha { display: block; overflow: clip; padding: 0.12em 0 0.22em; margin: -0.12em 0 -0.22em; }
+.linha > span { display: inline-block; transform: translateY(calc(100% + 0.5em)); transition: transform 1.1s var(--ease-sai); }
+.is-in .linha > span, .is-in.linha > span { transform: none; }
+.is-in .linha:nth-child(2) > span { transition-delay: 0.08s; }
+.is-in .linha:nth-child(3) > span { transition-delay: 0.16s; }
+.sobe { opacity: 0; transform: translateY(16px); transition: opacity 0.9s var(--ease-sai), transform 0.9s var(--ease-sai); }
+.is-in .sobe, .sobe.is-in { opacity: 1; transform: none; }
+.is-in .sobe:nth-child(2) { transition-delay: 0.07s; }
+.is-in .sobe:nth-child(3) { transition-delay: 0.14s; }
+.is-in .sobe:nth-child(4) { transition-delay: 0.21s; }
+.is-in .sobe:nth-child(5) { transition-delay: 0.28s; }
+.is-reduced .linha > span, .is-reduced .sobe { transform: none; opacity: 1; transition: none; }
+
+/* botón en píldora: el cobalto sube desde abajo en el hover, la flecha gira y avanza; el clic se hunde */
+.botao {
+  --bg: var(--tinta); --fg: #fff; --bg2: var(--cobalto);
+  position: relative; display: inline-flex; align-items: center; gap: 12px;
+  height: 52px; padding: 0 8px 0 24px; border-radius: 999px; overflow: hidden; isolation: isolate;
+  background: var(--bg); color: var(--fg);
+  font: 500 16px/1 var(--f); letter-spacing: -0.005em; white-space: nowrap;
+  transition: transform 0.35s var(--ease-sai), color 0.35s var(--ease-sai);
+}
+.botao::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--bg2);
+  transform: translateY(101%); transition: transform 0.55s var(--ease-sai);
+}
+.botao__seta {
+  display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
+  background: #fff; color: var(--tinta); overflow: hidden; flex: none;
+}
+.botao__seta svg { width: 14px; height: 14px; transition: transform 0.55s var(--ease-sai); }
+.botao--claro { --bg: #fff; --fg: var(--tinta); --bg2: var(--tinta); }
+.botao--claro .botao__seta { background: var(--tinta); color: #fff; }
+@media (hover: hover) and (pointer: fine) {
+  html:not(.is-scrolling) .botao:hover::before { transform: none; }
+  html:not(.is-scrolling) .botao:hover .botao__seta svg { transform: translateX(2px) rotate(-45deg); }
+  html:not(.is-scrolling) .botao--claro:hover { color: #fff; }
+}
+.botao:active { transform: scale(0.97); }
+.botao:focus-visible { outline: 2px solid var(--cobalto); outline-offset: 3px; }
+
+/* enlace de texto: subrayado que crece desde la izquierda */
+.link { background: linear-gradient(currentColor, currentColor) 0 100% / 0% 1px no-repeat; transition: background-size 0.45s var(--ease-sai); padding-bottom: 2px; }
+/* en el celular, el enlace de texto gana 44 px de altura para el dedo; el margen negativo devuelve el espacio y el subrayado
+   queda donde estaba */
+@media (max-width: 760px) { .link { padding: 10px 0 12px; margin: -10px 0; background-position: 0 calc(100% - 10px); } }
+@media (hover: hover) and (pointer: fine) {
+  html:not(.is-scrolling) .link:hover { background-size: 100% 1px; }
+}
+
+/* barra de desplazamiento propia: un hilo que aparece al desplazarse */
+.barra { position: fixed; top: 6px; right: 3px; bottom: 6px; width: 10px; z-index: 80; opacity: 0; transition: opacity 0.5s; }
+.barra--on { opacity: 1; }
+.barra--nada { display: none; }
+.barra__fio { position: absolute; right: 2px; top: 0; width: 4px; border-radius: 4px; background: rgba(14, 16, 19, 0.38); transition: width 0.3s; cursor: grab; }
+.barra--arrasto .barra__fio { width: 7px; }
+@media (hover: hover) and (pointer: fine) {
+  .barra:hover { opacity: 1; }
+  .barra:hover .barra__fio { width: 7px; }
+}
+@media (hover: none) { .barra { pointer-events: none; } }
+
+/* ---------------------------------------------------------------- escenas (el texto se desplaza, el implante se queda)
+   La sección tiene dos columnas en la misma fila de la grilla: la de los textos (bloques altos, scroll normal) y la del implante,
+   con un bloque sticky de la altura de la pantalla donde está el hueco. Nada se traba: la página siempre se desplaza. */
+.cena { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; padding: 0 var(--margem); }
+.cena__visual { grid-column: 7 / 13; grid-row: 1; position: relative; }
+.cena__fixa { position: sticky; top: 0; height: 100svh; }
+.cena__vaga { position: absolute; left: 50%; width: 1px; }
+.cena__textos { grid-column: 1 / 6; grid-row: 1; padding: 16vh 0 22vh; position: relative; z-index: 6; }
+.cena--esq .cena__visual { grid-column: 1 / 7; }
+.cena--esq .cena__textos { grid-column: 8 / 13; }
+/* el texto de la escena sigue la escala de sitio, en el escalón de arriba (título hasta 72): junto al implante grande, el tamaño
+   común se pierde */
+.cena__abre { min-height: 54vh; display: grid; align-content: center; gap: calc(26 * var(--su)); }
+.cena__abre .titulo { font-size: calc(72 * var(--su)); }
+.passo { min-height: 66vh; display: grid; align-content: center; gap: 18px; max-width: calc(520 * var(--su)); }
+.passo__num { font-size: 15px; font-weight: 500; color: var(--cobalto); letter-spacing: 0.04em; }
+.passo__titulo { font-size: calc(50 * var(--su)); font-weight: 300; letter-spacing: -0.03em; line-height: 1.06; }
+.passo__texto { font-size: calc(20 * var(--su)); line-height: 1.5; color: var(--tinta-2); }
+.passo__fato { display: flex; align-items: baseline; gap: 12px; margin-top: 10px; padding-top: 18px; border-top: 1px solid var(--linha); }
+.passo__fato b { font-size: calc(60 * var(--su)); font-weight: 200; letter-spacing: -0.035em; line-height: 1; }
+.passo__fato span { font-size: 16px; color: var(--tinta-2); }
+
+@media (max-width: 760px) {
+  /* en el celular, la escena del vidrio: el implante queda fijo arriba en la pantalla; los bloques de texto se desplazan en la mitad de abajo
+     (las escenas con pasos son las .cena--troca, abajo) */
+  .cena { display: block; padding: 0; }
+  .cena__visual { position: absolute; inset: 0; pointer-events: none; }
+  .cena__fixa { height: 100svh; }
+  .cena__textos { padding: 62svh var(--margem) 28svh; }
+  .cena__abre { min-height: 60svh; align-content: end; }
+  .passo { min-height: 70svh; align-content: end; padding-bottom: 6svh; }
+  .cena__abre .titulo { font-size: calc(42 * var(--su)); }
+  .passo__titulo { font-size: 32px; }
+  .passo__texto { font-size: 17px; }
+  .passo__fato b { font-size: 40px; }
+
+  /* escenas con pasos (troca.js): el implante fijo en la mitad de abajo; los textos apilados arriba, en el mismo lugar,
+     cambiando con un fundido en cada tramo de scroll (80svh por bloque). Nada se mueve: sale uno, entra el otro. */
+  .cena--troca { height: calc(100svh + (var(--blocos) - 1) * 80svh); }
+  .cena--troca .cena__textos { position: sticky; top: 0; height: 100svh; padding: 0; }
+  .cena--troca .cena__abre,
+  .cena--troca .passo {
+    position: absolute; left: var(--margem); right: var(--margem); top: 92px;
+    min-height: 0; max-width: none; padding: 0; align-content: start;
+    opacity: 0; visibility: hidden; transition: opacity 0.22s var(--ease-sai), visibility 0s 0.22s;
+  }
+  .cena--troca .cena__abre { gap: 18px; }
+  .cena--troca .passo { gap: 12px; }
+  .cena--troca .is-atual { opacity: 1; visibility: visible; transition: opacity 0.5s var(--ease-sai) 0.16s, visibility 0s; }
+  .cena--troca .passo .sobe { opacity: 1; transform: none; transition: none; }
+  .cena--troca .passo__fato { margin-top: 4px; padding-top: 14px; }
+}

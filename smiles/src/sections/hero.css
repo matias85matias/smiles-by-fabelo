@@ -1,0 +1,99 @@
+/* ---------------------------------------------------------------- nav */
+.nav {
+  position: fixed; left: 0; right: 0; top: 0; z-index: 30;
+  padding: 14px 14px 0;
+  pointer-events: none;
+}
+.nav__barra {
+  position: relative; display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  height: 64px; padding: 0 8px 0 22px; border-radius: 999px; pointer-events: auto;
+  transition: transform 0.6s var(--ease-sai);
+}
+/* después del hero, la barra se vuelve una píldora blanca con sombra: una capa clara encima de la página */
+.nav__barra::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 0 0 1px rgba(14, 16, 19, 0.05), 0 12px 32px -14px rgba(30, 45, 70, 0.28);
+  opacity: 0; transform: scale(0.985) translateY(-4px); transition: opacity 0.5s var(--ease-sai), transform 0.5s var(--ease-sai);
+}
+.nav--solta .nav__barra::before { opacity: 1; transform: none; }
+/* al desplazarse hacia abajo, la barra sube y sale de la pantalla (con la sombra); el foco del teclado la trae de vuelta */
+.nav--escondida .nav__barra { transform: translateY(calc(-100% - 60px)); transition-duration: 0.5s; }
+.nav--escondida:focus-within .nav__barra { transform: none; }
+
+.nav__marca { display: inline-flex; align-items: center; height: 44px; padding-right: 6px; border-radius: 10px; }
+.nav__logo { height: 34px; width: auto; transition: transform 0.6s var(--ease-sai); }
+@media (hover: hover) and (pointer: fine) {
+  html:not(.is-scrolling) .nav__marca:hover .nav__logo { transform: translateY(-2px); }
+}
+
+.nav__idioma { display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: rgba(34, 44, 84, 0.07); }
+.nav__idioma button {
+  padding: 6px 11px; border-radius: 999px; font-size: 13px; font-weight: 600; letter-spacing: 0.02em; color: var(--tinta-2);
+  transition: background-color 0.3s var(--ease-sai), color 0.3s var(--ease-sai);
+}
+.nav__idioma button[aria-pressed="true"] { background: #fff; color: var(--tinta); box-shadow: 0 2px 10px -4px rgba(30, 45, 70, 0.4); }
+
+.nav__links { display: flex; gap: 4px; position: relative; }
+.nav__links a {
+  position: relative; padding: 11px 16px; border-radius: 999px; font-size: 15px; font-weight: 450; color: var(--tinta);
+  transition: background-color 0.35s var(--ease-sai), color 0.35s var(--ease-sai);
+}
+/* la sección activa gana un punto cobalto debajo */
+.nav__links a::after {
+  content: ''; position: absolute; left: 50%; bottom: 4px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%;
+  background: var(--cobalto); transform: scale(0); transition: transform 0.45s var(--ease-sai);
+}
+.nav__links a.is-atual::after { transform: none; }
+@media (hover: hover) and (pointer: fine) {
+  html:not(.is-scrolling) .nav__links a:hover { background: rgba(14, 16, 19, 0.06); }
+}
+.nav__links a:active { background: rgba(14, 16, 19, 0.1); }
+
+/* ---------------------------------------------------------------- hero: en flujo normal, nada superpuesto.
+   El título, el subtítulo y el hueco del implante van uno debajo del otro (columna flex); el hueco toma el
+   espacio que sobra, así el implante siempre cae por debajo del texto, nunca encima. */
+.hero {
+  position: relative; min-height: 100svh; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center;
+  padding: calc(100px + 4vh) var(--margem) 24px;
+  /* neblina azulada, más oscura que el diente: la corona blanca se despega del fondo */
+  background:
+    radial-gradient(34% 42% at 50% 58%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 72%),
+    linear-gradient(180deg, var(--nevoa-1) 0%, #dce3ea 40%, var(--nevoa-2) 66%, #d8dfe8 84%, #dde3ea 100%);
+}
+
+/* video de fondo opcional (public/hero.mp4): oculto hasta que cargue; si no existe, el onerror del <video> lo quita del DOM */
+.hero__video { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; display: none; }
+.hero__overlay { position: absolute; inset: 0; z-index: 1; display: none; background: linear-gradient(180deg, rgba(14, 17, 30, 0.35), rgba(14, 17, 30, 0.55)); }
+.hero--video .hero__video, .hero--video .hero__overlay { display: block; }
+.hero--video .hero__titulo, .hero--video .hero__texto { color: #fff; }
+.hero--video .hero__l1 b { color: var(--cobalto); }
+
+.hero__titulo {
+  position: relative; z-index: 2; flex: none;
+  text-align: center; text-transform: uppercase; color: var(--tinta);
+  letter-spacing: -0.03em; line-height: 1.04;
+}
+.hero__l1 { display: block; font-size: clamp(1.5rem, 1rem + 3.2vw, 3.4rem); font-weight: 200; }
+.hero__l1 b { font-weight: 500; color: var(--cobalto); }
+.hero__l2 { display: block; font-size: clamp(2rem, 1.1rem + 4.6vw, 4.2rem); font-weight: 400; letter-spacing: -0.02em; }
+
+.hero__texto {
+  position: relative; z-index: 2; flex: none; margin: 18px 0 0;
+  text-align: center; max-width: 30em;
+  font-size: clamp(0.95rem, 0.8rem + 0.7vw, 1.3rem); line-height: 1.4; letter-spacing: -0.01em; color: var(--tinta);
+}
+
+/* donde se asienta la corona (el escenario mide): toma el espacio que sobra, debajo del texto */
+.hero__vaga { position: relative; z-index: 1; flex: 1 1 auto; width: 1px; min-height: 160px; margin-top: 12px; }
+
+@media (max-width: 760px) {
+  .nav { padding: 10px 10px 0; }
+  .nav__barra { height: 56px; padding: 0 6px 0 16px; }
+  .nav__links { display: none; }
+  .nav__logo { height: 26px; }
+  .nav__idioma button { padding: 5px 9px; font-size: 12px; }
+  .hero { padding-top: calc(76px + 3vh); }
+  .hero__vaga { min-height: 120px; }
+}

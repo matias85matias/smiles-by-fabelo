@@ -1,0 +1,76 @@
+/* agendar: vuelve el título grande del hero, con la corona posada; debajo, la información y el formulario (hielo) */
+.agendar { position: relative; padding: calc(130 * var(--su)) var(--margem) calc(140 * var(--su)); background: var(--papel); }
+.agendar__titulo {
+  position: relative; text-align: center; text-transform: uppercase; letter-spacing: -0.03em; line-height: 0.9;
+}
+.agendar__l1 { font-size: calc(104 * var(--u)); font-weight: 200; }
+.agendar__l1 b { font-weight: 200; color: var(--aco); }
+.agendar__l2 { font-size: calc(128 * var(--u)); font-weight: 400; letter-spacing: -0.035em; }
+.agendar__vaga { position: absolute; left: 50%; top: calc(130 * var(--su) + 170 * var(--u)); height: calc(250 * var(--u)); width: 1px; }
+
+.agendar__grade {
+  position: relative; z-index: 6; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 60px; max-width: 1240px;
+  margin: calc(200 * var(--u)) auto 0; align-items: start;
+}
+.agendar__info { display: grid; gap: 40px; padding-top: 8px; }
+.agendar__info .corpo { max-width: 480px; }
+.agendar__dados { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 32px; margin: 0; }
+.agendar__dados div { display: grid; gap: 6px; padding-top: 14px; border-top: 1px solid var(--linha); }
+.agendar__dados dt { font-size: 13.5px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tinta-3); }
+.agendar__dados dd { margin: 0; font-size: 18px; line-height: 1.45; }
+.agendar__dados small { color: var(--tinta-3); font-size: 14.5px; }
+
+/* formulario: superficie hielo, campos blancos en píldora con etiqueta que sube; opciones en píldoras */
+.form { display: grid; gap: 14px; padding: 28px; border-radius: 32px; background: var(--gelo); }
+.form__com {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 8px 8px 18px; border-radius: 999px;
+  background: #fff; font-size: 16px; color: var(--tinta-2);
+}
+.form__com[hidden] { display: none; }
+.form__com b { color: var(--tinta); font-weight: 500; }
+.form__com button { width: 30px; height: 30px; border-radius: 50%; font-size: 18px; line-height: 1; color: var(--tinta-2); transition: background-color 0.3s; }
+@media (hover: hover) and (pointer: fine) { .form__com button:hover { background: var(--gelo); } }
+.campo { position: relative; }
+.campo input {
+  width: 100%; height: 64px; padding: 25px 22px 6px; border-radius: 999px; border: 1px solid transparent; background: #fff;
+  font: 400 17px var(--f); color: var(--tinta); outline: none;
+  transition: border-color 0.3s var(--ease-sai), box-shadow 0.3s var(--ease-sai);
+}
+.campo label {
+  position: absolute; left: 23px; top: 50%; transform: translateY(-50%); font-size: 17px; color: var(--tinta-3); pointer-events: none;
+  transform-origin: left center; transition: transform 0.35s var(--ease-sai), color 0.3s;
+}
+.campo input:focus + label, .campo input:not(:placeholder-shown) + label { transform: translateY(calc(-50% - 15px)) scale(0.74); color: var(--tinta-2); }
+@media (hover: hover) and (pointer: fine) { .campo input:hover { border-color: var(--linha); } }
+.campo input:focus { border-color: var(--cobalto); box-shadow: 0 0 0 4px rgba(49, 88, 232, 0.12); }
+.campo__erro { display: block; max-height: 0; overflow: hidden; padding-left: 22px; font-size: 14px; color: #c23b3b; transition: max-height 0.35s var(--ease-sai), margin 0.35s; }
+.campo.is-erro input { border-color: #d35454; box-shadow: 0 0 0 4px rgba(211, 84, 84, 0.12); }
+.campo.is-erro .campo__erro { max-height: 24px; margin-top: 6px; }
+.escolha { border: 0; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.escolha legend { width: 100%; padding: 0 0 10px 4px; font-size: 13.5px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tinta-3); }
+.escolha label { position: relative; }
+.escolha input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.escolha span {
+  display: inline-flex; align-items: center; height: 44px; padding: 0 18px; border-radius: 999px; background: #fff;
+  font-size: 15.5px; color: var(--tinta); transition: background-color 0.3s var(--ease-sai), color 0.3s var(--ease-sai), transform 0.3s var(--ease-sai);
+}
+@media (hover: hover) and (pointer: fine) {
+  html:not(.is-scrolling) .escolha label:hover span { background: var(--gelo-2); }
+}
+.escolha input:checked + span { background: var(--tinta); color: #fff; }
+.escolha input:focus-visible + span { outline: 2px solid var(--cobalto); outline-offset: 2px; }
+.escolha label:active span { transform: scale(0.96); }
+.form__enviar { justify-self: start; margin-top: 10px; }
+.form__ok { font-size: 16px; color: var(--tinta); min-height: 0; }
+.form--enviado .form__enviar { --bg: #1f8a55; }
+
+@media (max-width: 760px) {
+  .agendar { padding: 90px var(--margem) 90px; }
+  .agendar__l1 { font-size: calc(42 * var(--u)); }
+  .agendar__l2 { font-size: calc(52 * var(--u)); }
+  .agendar__vaga { top: calc(122px + 74 * var(--u)); height: calc(84 * var(--u)); } /* debajo del título, sin tapar ninguna letra */
+  .agendar__grade { grid-template-columns: 1fr; gap: 36px; margin-top: calc(150 * var(--u)); }
+  .agendar__dados { grid-template-columns: 1fr; gap: 16px; }
+  .form { padding: 18px; border-radius: 26px; }
+  .form__enviar { justify-self: stretch; justify-content: space-between; }
+}

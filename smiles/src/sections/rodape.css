@@ -1,0 +1,19 @@
+/* pie de página: tinta; el nombre gigante a lo ancho, y la "l" es el implante, que baja girando y se atornilla en su lugar */
+.rodape { position: relative; background: var(--noite); color: #eef1f5; padding: calc(150 * var(--u)) var(--margem) 40px; overflow: hidden; }
+.rodape__marca {
+  font-size: 27.5vw; font-weight: 400; letter-spacing: -0.06em; line-height: 0.8; text-align: center; white-space: nowrap;
+  margin: 0 0 calc(70 * var(--su)); color: #f3f5f8;
+}
+/* el hueco de la "l": de la línea base a la altura de las astas */
+.rodape__l { position: relative; display: inline-block; width: 0.3em; height: 0.74em; vertical-align: baseline; margin: 0 0.045em 0 0.03em; }
+.rodape__vaga { position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; }
+.rodape__grade { display: grid; grid-template-columns: 1.1fr 1fr 1.2fr; gap: 40px; padding-top: 34px; border-top: 1px solid rgba(238, 241, 245, 0.14); }
+.rodape__links { display: flex; flex-wrap: wrap; gap: 12px 28px; font-size: 18px; align-content: start; }
+.rodape__bloco { display: grid; gap: 8px; font-size: 16px; color: rgba(238, 241, 245, 0.68); align-content: start; }
+.rodape__bloco small { color: rgba(238, 241, 245, 0.42); }
+.rodape .link { color: #eef1f5; }
+
+@media (max-width: 760px) {
+  .rodape { padding: 90px var(--margem) 32px; }
+  .rodape__grade { grid-template-columns: 1fr; gap: 26px; }
+}

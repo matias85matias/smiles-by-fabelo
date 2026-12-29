@@ -1,0 +1,54 @@
+<section class="agendar" id="agendar">
+  <h2 class="agendar__titulo" data-i18n-aria="agendar.ariaLabel" aria-label="Agenda tu cita">
+    <span class="linha agendar__l1" aria-hidden="true"><span data-i18n="agendar.l1">Agenda <b>tu</b></span></span>
+    <span class="linha agendar__l2" aria-hidden="true"><span data-i18n="agendar.l2">cita</span></span>
+  </h2>
+  <!-- la corona vuelve sola, posada sobre la segunda línea (como en el hero) -->
+  <div class="agendar__vaga" data-vaga="agendar" aria-hidden="true"></div>
+
+  <div class="agendar__grade">
+    <div class="agendar__info">
+      <p class="corpo sobe" data-i18n="agendar.corpo">La primera cita incluye una evaluación completa y una conversación sin prisa sobre tu tratamiento.</p>
+      <dl class="agendar__dados sobe">
+        <div><dt data-i18n="agendar.horarioLbl">Horario</dt><dd data-i18n="agendar.horario">Lun, 9:00 a 18:00<br />Mar, 9:00 a 12:00<br />Mié y jue, 9:00 a 18:00<br />Vie a dom, cerrado</dd></div>
+        <div><dt data-i18n="agendar.direccionLbl">Dirección</dt><dd><a class="link" href="https://www.google.com/maps/search/?api=1&query=6848+NW+169th+St+Miami+Lakes+FL+33015" target="_blank" rel="noopener">6848 NW 169th St, Miami Lakes, FL 33015</a></dd></div>
+        <div><dt data-i18n="agendar.telefonoLbl">Teléfono</dt><dd><a class="link" href="tel:+13058216388">(305) 821-6388</a></dd></div>
+        <div><dt>WhatsApp</dt><dd><a class="link" href="https://wa.me/13058216388" target="_blank" rel="noopener">+1 (305) 821-6388</a></dd></div>
+        <div><dt data-i18n="agendar.segurosLbl">Seguros</dt><dd data-i18n="agendar.seguros">Consúltanos sobre tu seguro dental.</dd></div>
+      </dl>
+    </div>
+
+    <form class="form sobe" id="form-agendar" novalidate>
+      <p class="form__com" hidden><span><span data-i18n="agendar.con">Con </span><b></b></span><button type="button" aria-label="Quitar el dentista elegido">×</button></p>
+      <div class="campo">
+        <input id="f-nome" name="nome" autocomplete="name" required placeholder=" " />
+        <label for="f-nome" data-i18n="agendar.fNombre">Tu nombre</label>
+        <small class="campo__erro" data-i18n="agendar.errNombre">Dinos tu nombre.</small>
+      </div>
+      <div class="campo">
+        <input id="f-whats" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" required placeholder=" " />
+        <label for="f-whats" data-i18n="agendar.fTelefono">Tu teléfono</label>
+        <small class="campo__erro" data-i18n="agendar.errTelefono">Revisa el número: 10 dígitos con el código de área.</small>
+      </div>
+      <fieldset class="escolha">
+        <legend data-i18n="agendar.queBuscas">¿Qué buscas?</legend>
+        <label><input type="radio" name="tratamento" value="Limpieza" checked /><span data-i18n="agendar.optLimpieza">Limpieza</span></label>
+        <label><input type="radio" name="tratamento" value="Implante" /><span data-i18n="agendar.optImplante">Implante</span></label>
+        <label><input type="radio" name="tratamento" value="Corona" /><span data-i18n="agendar.optCorona">Corona</span></label>
+        <label><input type="radio" name="tratamento" value="Blanqueamiento" /><span data-i18n="agendar.optBlanqueamiento">Blanqueamiento</span></label>
+        <label><input type="radio" name="tratamento" value="Otro" /><span data-i18n="agendar.optOtro">Otro</span></label>
+      </fieldset>
+      <fieldset class="escolha">
+        <legend data-i18n="agendar.mejorHorario">Mejor horario</legend>
+        <label><input type="radio" name="periodo" value="mañana" checked /><span data-i18n="agendar.optManana">Mañana</span></label>
+        <label><input type="radio" name="periodo" value="tarde" /><span data-i18n="agendar.optTarde">Tarde</span></label>
+        <label><input type="radio" name="periodo" value="noche" /><span data-i18n="agendar.optNoche">Noche</span></label>
+      </fieldset>
+      <button class="botao form__enviar" type="submit">
+        <span data-i18n="agendar.enviar">Solicitar cita</span>
+        <i class="botao__seta" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M1 7h12M8 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i>
+      </button>
+      <p class="form__ok" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>

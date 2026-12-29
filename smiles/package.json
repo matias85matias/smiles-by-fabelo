@@ -1,0 +1,20 @@
+{
+  "name": "alvio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5320 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --port 5320 --strictPort"
+  },
+  "dependencies": {
+    "@fontsource-variable/albert-sans": "5.3.0",
+    "gsap": "3.15.0",
+    "lenis": "1.3.27",
+    "three": "0.186.1"
+  },
+  "devDependencies": {
+    "vite": "8.3.5"
+  }
+}

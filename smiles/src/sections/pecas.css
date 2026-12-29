@@ -1,0 +1,10 @@
+/* el implante pieza por pieza: sin fondo, el texto se desplaza a la izquierda y el implante se abre e inclina a la derecha */
+.pecas {
+  /* sigue la neblina del hero y se aclara hasta el blanco: el pasaje no tiene línea */
+  background: linear-gradient(180deg, #dde3ea 0, #e2e7ed 12vh, #eaeef3 28vh, #f3f5f8 46vh, #fafbfc 62vh, #ffffff 78vh);
+}
+.pecas__vaga { top: 13%; height: 74%; }
+
+@media (max-width: 760px) {
+  .pecas__vaga { top: 49%; height: 43%; }
+}

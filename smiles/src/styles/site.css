@@ -1,0 +1,16 @@
+/* Todo el CSS del sitio en un solo archivo, enlazado por <link> en el <head> del index.html: así el navegador
+   espera el estilo antes de pintar (importado por el JS, Vite inyecta el CSS después de la primera pintura
+   y el F5 muestra el HTML crudo por un cuadro: títulos a la vista y el símbolo de la nav gigante). */
+@import '@fontsource-variable/albert-sans/wght.css';
+
+@import './tokens.css';
+@import './base.css';
+@import '../sections/hero.css';
+@import '../sections/pecas.css';
+@import '../sections/tratamentos.css';
+@import '../sections/planejamento.css';
+@import '../sections/claras.css';
+@import '../sections/equipe.css';
+@import '../sections/agendar.css';
+@import '../sections/perguntas.css';
+@import '../sections/rodape.css';

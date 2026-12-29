@@ -1,0 +1,74 @@
+/* equipo: un retrato grande a la vez, con el nombre gigante detrás (el retrato tapa el centro de las letras); debajo,
+   las miniaturas eligen quién aparece. Cambia con el clic y sola cada 6 s, con el tiempo llenando el borde de la
+   miniatura activa */
+.equipe { position: relative; padding: calc(150 * var(--su)) var(--margem) calc(140 * var(--su)); background: var(--papel); }
+.equipe__topo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: end; max-width: 1240px; margin: 0 auto; }
+.equipe__topo .corpo { max-width: 420px; justify-self: end; }
+.equipe__vaga { position: absolute; left: 50%; top: 50%; width: 1px; height: 1px; }
+
+.equipe__palco { position: relative; max-width: 1240px; height: calc(560 * var(--su)); margin: calc(40 * var(--su)) auto 0; }
+.equipe__nome {
+  position: absolute; left: 0; right: 0; top: 46%; transform: translateY(-50%);
+  text-align: center; text-transform: uppercase; white-space: nowrap;
+  font-size: calc(250 * var(--u)); font-weight: 200; letter-spacing: -0.05em; line-height: 1; color: var(--tinta);
+  overflow: clip; padding: 0.1em 0 0.16em; margin: -0.1em 0 -0.16em;
+}
+.equipe__letras { display: inline-block; transition: transform 0.7s var(--ease-sai), opacity 0.5s var(--ease-sai); }
+.equipe__letras.sai { transform: translateY(-104%); opacity: 0; transition-duration: 0.42s; transition-timing-function: var(--ease-io); }
+.equipe__letras.entra { transform: translateY(104%); opacity: 0; transition: none; }
+
+.equipe__retrato {
+  position: absolute; left: 50%; top: 0; width: calc(360 * var(--su)); aspect-ratio: 4 / 5; transform: translateX(-50%);
+  border-radius: 30px; overflow: hidden; background: var(--gelo); margin: 0;
+  box-shadow: 0 30px 60px -32px rgba(30, 45, 70, 0.45);
+  clip-path: inset(100% 0 0 0 round 30px); transition: clip-path 1.2s var(--ease-sai);
+}
+.equipe__palco.is-in .equipe__retrato { clip-path: inset(0 0 0 0 round 30px); }
+.equipe__retrato img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%;
+  opacity: 0; transform: scale(1.08); transition: opacity 0.8s var(--ease-sai), transform 1.4s var(--ease-sai);
+}
+.equipe__retrato img.is-atual { opacity: 1; transform: none; }
+
+.equipe__info { position: absolute; left: 0; bottom: 6%; display: grid; gap: 10px; max-width: calc(380 * var(--su)); transition: opacity 0.4s var(--ease-sai), transform 0.5s var(--ease-sai); }
+.equipe__info.troca { opacity: 0; transform: translateY(8px); }
+.equipe__quem { display: grid; gap: 4px; }
+.equipe__quem b { font-size: calc(32 * var(--su)); font-weight: 400; letter-spacing: -0.025em; line-height: 1.1; }
+.equipe__quem span { font-size: 18px; color: var(--tinta-2); }
+.equipe__cro { font-size: 14.5px; color: var(--tinta-3); }
+.equipe__bio { font-size: 18px; line-height: 1.5; color: var(--tinta-2); padding-top: 12px; border-top: 1px solid var(--linha); }
+.equipe__agendar { position: absolute; right: 0; bottom: 6%; }
+
+.equipe__seletor { display: flex; justify-content: center; gap: 12px; max-width: 1240px; margin: calc(34 * var(--su)) auto 0; }
+.equipe__aba {
+  position: relative; display: flex; align-items: center; gap: 12px; padding: 6px 18px 6px 6px; border-radius: 22px;
+  background: var(--gelo); font-size: 16px; color: var(--tinta-2);
+  transition: background-color 0.4s var(--ease-sai), color 0.4s var(--ease-sai), transform 0.4s var(--ease-sai), box-shadow 0.4s var(--ease-sai);
+}
+.equipe__aba img { width: 52px; height: 52px; border-radius: 17px; object-fit: cover; object-position: 50% 20%; transition: transform 0.5s var(--ease-sai); }
+.equipe__aba.is-atual { background: #fff; color: var(--tinta); box-shadow: 0 0 0 1px rgba(14, 16, 19, 0.06), 0 14px 30px -18px rgba(30, 45, 70, 0.4); }
+/* el tiempo hasta la siguiente: un hilo cobalto que se llena debajo de la pestaña activa */
+.equipe__tempo { position: absolute; left: 18px; right: 18px; bottom: 4px; height: 2px; border-radius: 2px; background: var(--cobalto); transform: scaleX(0); transform-origin: left; opacity: 0; }
+.equipe__aba.is-atual .equipe__tempo { opacity: 0.85; transform: scaleX(var(--t, 0)); }
+@media (hover: hover) and (pointer: fine) {
+  html:not(.is-scrolling) .equipe__aba:not(.is-atual):hover { background: var(--gelo-2); color: var(--tinta); }
+  html:not(.is-scrolling) .equipe__aba:hover img { transform: scale(1.06); }
+}
+.equipe__aba:active { transform: scale(0.97); }
+.equipe__aba:focus-visible { outline: 2px solid var(--cobalto); outline-offset: 3px; }
+
+@media (max-width: 760px) {
+  .equipe { padding: 90px var(--margem) 90px; }
+  .equipe__topo { grid-template-columns: 1fr; gap: 18px; }
+  .equipe__topo .corpo { justify-self: start; }
+  .equipe__palco { height: auto; display: grid; justify-items: center; gap: 20px; margin-top: 34px; }
+  /* el nombre gigante no pasa del retrato en el ancho del celular (sobraban dos trazos en los bordes); el nombre está debajo */
+  .equipe__nome { display: none; }
+  .equipe__retrato { position: relative; left: auto; transform: none; width: 64vw; }
+  .equipe__info { position: static; max-width: none; justify-items: center; text-align: center; }
+  .equipe__bio { border-top: 0; padding-top: 0; }
+  .equipe__agendar { position: relative; right: auto; bottom: auto; } /* relativo: el fondo del hover queda dentro del botón */
+  .equipe__seletor { flex-wrap: wrap; gap: 8px; }
+  .equipe__aba { padding: 4px 12px 4px 4px; font-size: 15px; gap: 8px; }
+  .equipe__aba img { width: 38px; height: 38px; border-radius: 13px; }
+}

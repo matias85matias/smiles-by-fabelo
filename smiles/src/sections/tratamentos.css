@@ -1,0 +1,7 @@
+/* tratamientos: el diente a la izquierda muestra cada uno (la carilla encaja, el color se aclara en la escala, el alineador baja) */
+.tratamentos { background: var(--papel); }
+.tratamentos__vaga { top: 36%; height: 27%; }
+
+@media (max-width: 760px) {
+  .tratamentos__vaga { left: 50%; top: 67%; height: 17%; }
+}

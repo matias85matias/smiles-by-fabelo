@@ -1,0 +1,7 @@
+/* planificación: el anillo del escáner pasa por el implante y lo vuelve nube de puntos, después devuelve la pieza */
+.planejamento { background: var(--papel); }
+.planejamento__vaga { top: 15%; height: 70%; }
+
+@media (max-width: 760px) {
+  .planejamento__vaga { top: 49%; height: 43%; }
+}

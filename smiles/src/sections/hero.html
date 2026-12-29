@@ -1,0 +1,17 @@
+<section class="hero" id="topo">
+  <!-- fondo de video opcional: si no existe public/hero.mp4 el <video> dispara "error" y el hero se queda como está (sin video) -->
+  <video class="hero__video" autoplay muted loop playsinline aria-hidden="true"
+    oncanplay="this.closest('.hero').classList.add('hero--video')" onerror="this.remove()">
+    <source src="/hero.mp4" type="video/mp4" />
+  </video>
+  <div class="hero__overlay" aria-hidden="true"></div>
+  <h1 class="hero__titulo" data-i18n-aria="hero.ariaLabel" aria-label="Sonrisas sanas y con confianza">
+    <span class="linha hero__l1" aria-hidden="true"><span data-i18n="hero.l1">Sonrisas <b>sanas</b></span></span>
+    <span class="linha hero__l2" aria-hidden="true"><span data-i18n="hero.l2">y con confianza</span></span>
+  </h1>
+
+  <p class="hero__texto sobe" data-i18n="hero.texto">Odontología general y familiar en Miami Lakes con el Dr. Luis Fabelo.</p>
+
+  <!-- donde queda la corona, debajo del texto (el resto del implante baja fuera de la pantalla) -->
+  <div class="hero__vaga" data-vaga="hero" aria-hidden="true"></div>
+</section>
